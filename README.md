@@ -1,3 +1,7 @@
+Micah Friedman \- Zack Wilkowsky \- Jake Binning \- Kason Ottinger
+
+## 
+
 ## **REPORT**
 
 This project is mostly **analysis**. Our project is a website that allows users to figure out the best way from point A to B at Chautauqua park. The website has an interactive map where the user can select their final destination. The map is made up of very precise elevation markers that are color coded, starting at dark blue for low elevation and ranging through the color gradients to dark red at the highest points. The map is overlaid with the real trails at Chautauqua. The code will read your end point selection, and then will analyze the embedded elevation data, downloaded from LiDAR scans, and a trail map to determine the most reasonable route to take. It biases trails, but if there is a much easier route that deviates from the trail, maybe being much more direct or requiring much less elevation gain, the code will direct the route to take the easier path. The code can also operate independently of trails for final destinations that take you far off the beaten path.
@@ -27,8 +31,14 @@ Every choice that would change the paths users see as the easiest route depends 
 
 | File | What Goes In | What Comes Out | Led By |
 | :---- | :---- | :---- | :---- |
-| Final Project.py | 8 GeoTIFF elevation files, GeoJSON trails / boundary, specified Lon Lat starting coordinate, elevation change math. | Interactive Map of Chautauqua Trails | Jake, Zack, Micah |
+| Top Left.tif Top Right.tif 2nd Left.tif 2nd Right.tif 3rd Left.tif 3rd Right.tif Bottom Left.tif Bottom Right.tif | 8 GeoJSON TIFF file boundaries on Chautauqua with x-,y-,z- coordinates to determine the latitude, longitude, and elevation. | The boundaries on our map with data points for each square kilometer within the coordinates we have selected. The elevation is clearly labeled by a heat map with the higher elevations being red, and the lower elevations being darker colors. | Jake, Zack, Micah |
+| GeoJSON study area.GEOJSON  | The 8 GeoJSON tif files as our boundary for where the trails we want to gather are. | The trail map within the certain boundaries we specified with different route names and difficulty labeled. | Jake |
+| chautauqua\_app.py | The total python code we have created with our elevation and trail maps overlapping each other for the accessibility of the user | The website that will run our interactive map by taking the code and creating a Streamlit link. | Jake |
+| requirements\_chautauqua.txt | The requirements of the code include a starting point, the errors when selecting a path out of the bounds and the best route navigation system. | Smooth-running website and code with no issues that arise, no matter what the user tries to do. We accounted for every possible outcome the user might want to select in the boundary points, and noted that some paths may follow difficult terrain that might not be easily accessible. | Jake |
+| Final Project.py | 8 GeoTIFF elevation files, GeoJSON trails/boundary, specified Lon/Lat starting coordinate, elevation change math. | Interactive Map of Chautauqua Trails | Jake, Zack, Micah |
 | README.md | Project Report | Report | Jake, Zack, Micah |
+
+## 
 
 ## **SPECIFY**
 
